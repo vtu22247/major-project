@@ -1,0 +1,14 @@
+streamlit
+pandas
+numpy
+scikit-learn
+xgboost
+shap
+requests
+tldextract
+Levenshtein
+matplotlib
+seaborn
+joblib
+schedule
+flask

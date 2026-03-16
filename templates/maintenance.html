@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard AI - Maintenance Mode</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff;
+            background-image: linear-gradient(to bottom, rgba(30, 0, 60, 0.9), rgba(60, 0, 120, 0.9)), url('https://img.shutterstock.com/shutterstock/photos/2267960257/display_1500/stock-photo-cyber-security-concept-hacker-using-laptop-outline-hacker-or-cracker-can-use-a-bug-to-hack-into-a-2267960257.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            padding: 2rem;
+        }
+
+        .maintenance-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.02); }
+        }
+
+        .maintenance-icon {
+            font-size: 4rem;
+            color: #ff6b9d;
+            margin-bottom: 1rem;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #ff6b9d;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .status-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .status-label {
+            font-weight: 600;
+            color: #ff6b9d;
+        }
+
+        .status-value {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+        }
+
+        .step-icon {
+            font-size: 2rem;
+            color: #4dffff;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .step-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .refresh-btn {
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .refresh-btn:hover {
+            background: #ff8fb3;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="maintenance-card">
+            <i class="fas fa-cogs maintenance-icon"></i>
+            <h1>System Maintenance</h1>
+            <p class="subtitle">PhishGuard AI is updating with fresh threat intelligence</p>
+            
+            <div class="status-info">
+                <div class="status-row">
+                    <span class="status-label">Status:</span>
+                    <span class="status-value">{{ status.reason if status else 'System maintenance in progress' }}</span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">Started:</span>
+                    <span class="status-value">{{ status.started_at if status else 'Unknown' }}</span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">Estimated Time:</span>
+                    <span class="status-value">{{ status.estimated_completion if status else '10-15 minutes' }}</span>
+                </div>
+            </div>
+
+            <div class="progress-steps">
+                <div class="step">
+                    <i class="fas fa-download step-icon"></i>
+                    <div class="step-text">Downloading<br>Fresh Data</div>
+                </div>
+                <div class="step">
+                    <i class="fas fa-brain step-icon"></i>
+                    <div class="step-text">Training<br>AI Model</div>
+                </div>
+                <div class="step">
+                    <i class="fas fa-check-circle step-icon"></i>
+                    <div class="step-text">Validating<br>Results</div>
+                </div>
+            </div>
+
+            <button class="refresh-btn" onclick="location.reload()">
+                <i class="fas fa-sync-alt"></i> Check Status
+            </button>
+
+            <div class="footer">
+                <p><i class="fas fa-info-circle"></i> We automatically update our threat database every Monday at 2:00 AM</p>
+                <p><i class="fas fa-shield-alt"></i> Your security is our priority</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-refresh every 30 seconds
+        setTimeout(() => {
+            location.reload();
+        }, 30000);
+    </script>
+</body>
+</html>
